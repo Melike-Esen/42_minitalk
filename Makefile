@@ -1,17 +1,25 @@
 NAME_SERVER = server
 NAME_CLIENT = client
+NAME_SERVER_BONUS = server_bonus
+NAME_CLIENT_BONUS = client_bonus
 
-SRC_SERVER = server.c 
-SRC_CLIENT = client.c 
+SRC_SERVER = server.c
+SRC_CLIENT = client.c
+SRC_SERVER_BONUS = server_bonus.c
+SRC_CLIENT_BONUS = client_bonus.c
 
 OBJ_SERVER = $(SRC_SERVER:.c=.o)
 OBJ_CLIENT = $(SRC_CLIENT:.c=.o)
+OBJ_SERVER_BONUS = $(SRC_SERVER_BONUS:.c=.o)
+OBJ_CLIENT_BONUS = $(SRC_CLIENT_BONUS:.c=.o)
 
 CFLAGS     = -Wall -Wextra -Werror
 CC         = cc
-RM         = rm -f 
+RM         = rm -f
 
 all: $(NAME_SERVER) $(NAME_CLIENT)
+
+bonus: $(NAME_SERVER_BONUS) $(NAME_CLIENT_BONUS)
 
 $(NAME_SERVER): $(OBJ_SERVER)
 	$(CC) $(CFLAGS) $(OBJ_SERVER) -o $(NAME_SERVER)
@@ -19,12 +27,18 @@ $(NAME_SERVER): $(OBJ_SERVER)
 $(NAME_CLIENT): $(OBJ_CLIENT)
 	$(CC) $(CFLAGS) $(OBJ_CLIENT) -o $(NAME_CLIENT)
 
+$(NAME_SERVER_BONUS): $(OBJ_SERVER_BONUS)
+	$(CC) $(CFLAGS) $(OBJ_SERVER_BONUS) -o $(NAME_SERVER_BONUS)
+
+$(NAME_CLIENT_BONUS): $(OBJ_CLIENT_BONUS)
+	$(CC) $(CFLAGS) $(OBJ_CLIENT_BONUS) -o $(NAME_CLIENT_BONUS)
+
 clean:
-	$(RM) $(OBJ_SERVER) $(OBJ_CLIENT)
+	$(RM) $(OBJ_SERVER) $(OBJ_CLIENT) $(OBJ_SERVER_BONUS) $(OBJ_CLIENT_BONUS)
 
 fclean: clean
-	$(RM) $(NAME_SERVER) $(NAME_CLIENT)
+	$(RM) $(NAME_SERVER) $(NAME_CLIENT) $(NAME_SERVER_BONUS) $(NAME_CLIENT_BONUS)
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re
